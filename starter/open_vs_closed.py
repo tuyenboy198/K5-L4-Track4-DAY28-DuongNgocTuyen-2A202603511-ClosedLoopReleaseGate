@@ -16,13 +16,14 @@ def closed_loop_score(episode: dict) -> float:
     Ví dụ: hoàn thành 90% lộ trình (`progress = 0.90`), vượt vạch dừng 1 lần (`stop_line_violations = 1`),
     không suýt va, không phanh gắt, không va chạm -> `0.90 * 0.7 = 0.63`.
     """
+    if bool(episode.get("collided", False)):
+        return 0.0  # va chạm nhân hệ số 0, không phải trừ điểm (lỗi B2)
     prog = float(np.clip(episode.get("progress", 0.0), 0.0, 1.0))
     stop_v = int(episode.get("stop_line_violations", 0))
     near_m = int(episode.get("near_misses", 0))
     hard_b = int(episode.get("hard_brakes", 0))
     penalty = (0.7 ** stop_v) * (0.8 ** near_m) * (0.9 ** hard_b)
-    raw = prog * penalty
-    return float(max(0.0, raw - 0.25)) if bool(episode.get("collided", False)) else float(raw)
+    return float(prog * penalty)
 
 
 def open_loop_ade(pred_trajs: np.ndarray, gt_trajs: np.ndarray) -> float:
@@ -31,7 +32,12 @@ def open_loop_ade(pred_trajs: np.ndarray, gt_trajs: np.ndarray) -> float:
     Với quỹ đạo dọc 1 chiều (N, H), khoảng cách L2 tại mỗi mốc h chính là `|pred[i, h] - gt[i, h]|`
     (nếu đầu vào 2 chiều (N, H, 2) thì là chuẩn Euclid dọc trục cuối). Hàm hỗ trợ cả (N, H) và (N, H, D).
     """
-    raise NotImplementedError("TODO CP2: open_loop_ade")
+    pred = np.asarray(pred_trajs, dtype=float)
+    gt = np.asarray(gt_trajs, dtype=float)
+    if pred.shape != gt.shape or pred.ndim not in (2, 3):
+        raise ValueError(f"Cần hai mảng cùng kích thước (N, H) hoặc (N, H, D), nhận {pred.shape} và {gt.shape}")
+    err = np.abs(pred - gt) if pred.ndim == 2 else np.linalg.norm(pred - gt, axis=-1)
+    return float(np.mean(err))
 
 
 def _average_ranks(values: np.ndarray) -> np.ndarray:
@@ -65,4 +71,28 @@ def rank_reversal_summary(
         - "spearman_goodness_corr" : tương quan hạng Spearman trong [-1, 1] giữa độ tốt vòng hở (hạng 1 tốt nhất)
                                      và độ tốt vòng kín (hạng 1 tốt nhất). Giá trị âm hoặc gần 0 cho thấy hai bảng lệch nhau!
     """
-    raise NotImplementedError("TODO CP2: rank_reversal_summary")
+    names = sorted(open_loop_l2)
+    if names != sorted(closed_loop_scores) or not names:
+        raise ValueError("Hai bảng phải chứa cùng một tập planner khác rỗng")
+
+    # Quy cả hai về "chi phí" (nhỏ hơn là tốt hơn) để hạng 1 luôn là tốt nhất.
+    ol_cost = np.array([open_loop_l2[n] for n in names], dtype=float)
+    cl_cost = np.array([-closed_loop_scores[n] for n in names], dtype=float)
+    ol_ranking = [names[i] for i in np.argsort(ol_cost, kind="stable")]
+    cl_ranking = [names[i] for i in np.argsort(cl_cost, kind="stable")]
+
+    # Spearman = Pearson trên hạng trung bình, nên vẫn đúng khi có giá trị trùng.
+    r_ol = _average_ranks(ol_cost)
+    r_cl = _average_ranks(cl_cost)
+    d_ol, d_cl = r_ol - r_ol.mean(), r_cl - r_cl.mean()
+    denom = float(np.sqrt(np.sum(d_ol**2) * np.sum(d_cl**2)))
+    corr = float(np.clip(np.sum(d_ol * d_cl) / denom, -1.0, 1.0)) if denom > 0.0 else 0.0
+
+    return {
+        "open_loop_ranking": ol_ranking,
+        "closed_loop_ranking": cl_ranking,
+        "open_loop_winner": ol_ranking[0],
+        "closed_loop_winner": cl_ranking[0],
+        "winner_reversed": ol_ranking[0] != cl_ranking[0],
+        "spearman_goodness_corr": corr,
+    }
