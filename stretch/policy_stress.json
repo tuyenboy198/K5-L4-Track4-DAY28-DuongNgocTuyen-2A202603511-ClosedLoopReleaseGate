@@ -1,0 +1,165 @@
+{
+  "note": "bộ stress tự dựng, không phải Release Pack E1–E5",
+  "seeds": [
+    101,
+    102,
+    103,
+    104
+  ],
+  "episodes_per_suite": 320,
+  "policies": {
+    "safe_policy_action": {
+      "base": {
+        "mean_score": 1.0,
+        "crash_rate": 0.0,
+        "mean_progress": 1.0,
+        "graded_fraction": 1.0
+      },
+      "wet": {
+        "mean_score": 1.0,
+        "crash_rate": 0.0,
+        "mean_progress": 1.0,
+        "graded_fraction": 1.0
+      },
+      "delay_noise": {
+        "mean_score": 0.993,
+        "crash_rate": 0.0,
+        "mean_progress": 1.0,
+        "graded_fraction": 1.0
+      },
+      "frame_drop": {
+        "mean_score": 1.0,
+        "crash_rate": 0.0,
+        "mean_progress": 1.0,
+        "graded_fraction": 1.0
+      },
+      "sudden_stop": {
+        "mean_score": 1.0,
+        "crash_rate": 0.0,
+        "mean_progress": 1.0,
+        "graded_fraction": 1.0
+      },
+      "long": {
+        "mean_score": 0.99383,
+        "crash_rate": 0.0,
+        "mean_progress": 0.994455,
+        "graded_fraction": 1.0
+      },
+      "combined": {
+        "mean_score": 0.995894,
+        "crash_rate": 0.0,
+        "mean_progress": 1.0,
+        "graded_fraction": 1.0
+      },
+      "extreme": {
+        "mean_score": 0.960166,
+        "crash_rate": 0.0,
+        "mean_progress": 0.963727,
+        "graded_fraction": 0.962578
+      },
+      "mean_graded_fraction": 0.995322
+    },
+    "SafeRule": {
+      "base": {
+        "mean_score": 0.94,
+        "crash_rate": 0.0,
+        "mean_progress": 1.0,
+        "graded_fraction": 0.924528
+      },
+      "wet": {
+        "mean_score": 0.992813,
+        "crash_rate": 0.0,
+        "mean_progress": 1.0,
+        "graded_fraction": 1.0
+      },
+      "delay_noise": {
+        "mean_score": 0.905391,
+        "crash_rate": 0.0,
+        "mean_progress": 1.0,
+        "graded_fraction": 0.859229
+      },
+      "frame_drop": {
+        "mean_score": 0.940031,
+        "crash_rate": 0.0,
+        "mean_progress": 1.0,
+        "graded_fraction": 0.924587
+      },
+      "sudden_stop": {
+        "mean_score": 0.958438,
+        "crash_rate": 0.0,
+        "mean_progress": 1.0,
+        "graded_fraction": 0.959316
+      },
+      "long": {
+        "mean_score": 0.902176,
+        "crash_rate": 0.0,
+        "mean_progress": 0.971652,
+        "graded_fraction": 0.853162
+      },
+      "combined": {
+        "mean_score": 0.989344,
+        "crash_rate": 0.0,
+        "mean_progress": 1.0,
+        "graded_fraction": 1.0
+      },
+      "extreme": {
+        "mean_score": 0.920648,
+        "crash_rate": 0.0,
+        "mean_progress": 0.924115,
+        "graded_fraction": 0.888015
+      },
+      "mean_graded_fraction": 0.926105
+    },
+    "PercMLP_plus": {
+      "base": {
+        "mean_score": 0.995937,
+        "crash_rate": 0.0,
+        "mean_progress": 1.0,
+        "graded_fraction": 1.0
+      },
+      "wet": {
+        "mean_score": 1.0,
+        "crash_rate": 0.0,
+        "mean_progress": 1.0,
+        "graded_fraction": 1.0
+      },
+      "delay_noise": {
+        "mean_score": 0.981766,
+        "crash_rate": 0.0,
+        "mean_progress": 1.0,
+        "graded_fraction": 1.0
+      },
+      "frame_drop": {
+        "mean_score": 0.996281,
+        "crash_rate": 0.0,
+        "mean_progress": 1.0,
+        "graded_fraction": 1.0
+      },
+      "sudden_stop": {
+        "mean_score": 0.999687,
+        "crash_rate": 0.0,
+        "mean_progress": 1.0,
+        "graded_fraction": 1.0
+      },
+      "long": {
+        "mean_score": 0.960514,
+        "crash_rate": 0.0,
+        "mean_progress": 0.969546,
+        "graded_fraction": 0.963233
+      },
+      "combined": {
+        "mean_score": 0.964406,
+        "crash_rate": 0.0,
+        "mean_progress": 1.0,
+        "graded_fraction": 0.970578
+      },
+      "extreme": {
+        "mean_score": 0.731525,
+        "crash_rate": 0.078125,
+        "mean_progress": 0.910005,
+        "graded_fraction": 0.492117
+      },
+      "mean_graded_fraction": 0.928241
+    }
+  }
+}

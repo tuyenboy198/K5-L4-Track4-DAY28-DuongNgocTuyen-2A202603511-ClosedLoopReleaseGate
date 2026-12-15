@@ -1,0 +1,156 @@
+{
+  "mshv": "2A202603511",
+  "n_boot": 2000,
+  "lab_scenarios": {
+    "v1": {
+      "success_rate": 0.85,
+      "wilson_95": [
+        0.738852,
+        0.919027
+      ],
+      "given_cluster_id": {
+        "episode_bootstrap_95": [
+          0.75,
+          0.933333
+        ],
+        "cluster_bootstrap_95": [
+          0.716667,
+          0.95
+        ],
+        "icc": 0.282051,
+        "width_ratio_cluster_over_episode": 1.272727
+      },
+      "similar_scene_clusters": {
+        "episode_bootstrap_95": [
+          0.75,
+          0.933333
+        ],
+        "cluster_bootstrap_95": [
+          0.716667,
+          0.966667
+        ],
+        "icc": 0.282051,
+        "width_ratio_cluster_over_episode": 1.363636
+      }
+    },
+    "v2_monolith": {
+      "success_rate": 0.483333,
+      "wilson_95": [
+        0.361748,
+        0.606924
+      ],
+      "given_cluster_id": {
+        "episode_bootstrap_95": [
+          0.366667,
+          0.616667
+        ],
+        "cluster_bootstrap_95": [
+          0.332917,
+          0.633333
+        ],
+        "icc": 0.198763,
+        "width_ratio_cluster_over_episode": 1.201667
+      },
+      "similar_scene_clusters": {
+        "episode_bootstrap_95": [
+          0.366667,
+          0.616667
+        ],
+        "cluster_bootstrap_95": [
+          0.283333,
+          0.683333
+        ],
+        "icc": 0.466056,
+        "width_ratio_cluster_over_episode": 1.6
+      }
+    },
+    "v2_dagger_only": {
+      "success_rate": 0.6,
+      "wilson_95": [
+        0.473658,
+        0.714307
+      ],
+      "given_cluster_id": {
+        "episode_bootstrap_95": [
+          0.483333,
+          0.716667
+        ],
+        "cluster_bootstrap_95": [
+          0.433333,
+          0.750417
+        ],
+        "icc": 0.282051,
+        "width_ratio_cluster_over_episode": 1.358929
+      },
+      "similar_scene_clusters": {
+        "episode_bootstrap_95": [
+          0.483333,
+          0.716667
+        ],
+        "cluster_bootstrap_95": [
+          0.366667,
+          0.816667
+        ],
+        "icc": 0.692549,
+        "width_ratio_cluster_over_episode": 1.928571
+      }
+    },
+    "v2_staged_patch": {
+      "success_rate": 0.983333,
+      "wilson_95": [
+        0.911447,
+        0.997052
+      ],
+      "given_cluster_id": {
+        "episode_bootstrap_95": [
+          0.95,
+          1.0
+        ],
+        "cluster_bootstrap_95": [
+          0.95,
+          1.0
+        ],
+        "icc": 0.0,
+        "width_ratio_cluster_over_episode": 1.0
+      },
+      "similar_scene_clusters": {
+        "episode_bootstrap_95": [
+          0.95,
+          1.0
+        ],
+        "cluster_bootstrap_95": [
+          0.95,
+          1.0
+        ],
+        "icc": 0.0,
+        "width_ratio_cluster_over_episode": 1.0
+      }
+    }
+  },
+  "coverage_of_nominal_95": [
+    {
+      "icc": 0.0,
+      "true_rate": 0.85,
+      "n_trials": 400,
+      "wilson": 0.945,
+      "episode_bootstrap": 0.945,
+      "cluster_bootstrap": 0.9275
+    },
+    {
+      "icc": 0.3,
+      "true_rate": 0.85,
+      "n_trials": 400,
+      "wilson": 0.855,
+      "episode_bootstrap": 0.8325,
+      "cluster_bootstrap": 0.9075
+    },
+    {
+      "icc": 0.7,
+      "true_rate": 0.85,
+      "n_trials": 400,
+      "wilson": 0.79,
+      "episode_bootstrap": 0.76,
+      "cluster_bootstrap": 0.9125
+    }
+  ]
+}

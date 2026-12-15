@@ -1,0 +1,157 @@
+{
+  "budget": 120,
+  "n_seeds": 50,
+  "failure": "collided or min_ttc < 0.4 s",
+  "ranges": {
+    "extra_delay_0_to_0.2s": {
+      "bounds": {
+        "v_init": [
+          1.4,
+          2.0
+        ],
+        "gap_cut": [
+          1.0,
+          3.4
+        ],
+        "extra_delay_s": [
+          0.0,
+          0.2
+        ]
+      },
+      "cem": {
+        "mean_failures_per_120": 56.94,
+        "mean_collisions_per_120": 8.04,
+        "share_of_runs_with_a_collision": 0.9,
+        "mean_calls_to_1st_failure": 15.64,
+        "mean_calls_to_10th_failure": 57.2
+      },
+      "uniform_monte_carlo": {
+        "mean_failures_per_120": 6.18,
+        "mean_collisions_per_120": 0.44,
+        "share_of_runs_with_a_collision": 0.3,
+        "mean_calls_to_1st_failure": 18.32,
+        "mean_calls_to_10th_failure": 118.16
+      },
+      "uniform_grid_4x6x5": {
+        "failures": 17,
+        "collisions": 6
+      },
+      "failure_yield_cem_over_uniform": 9.213592,
+      "collision_yield_cem_over_uniform": 18.272727,
+      "median_collision_scenario": {
+        "v_init": 1.804596,
+        "gap_cut": 1.0,
+        "extra_delay_s": 0.17925
+      },
+      "boundary_found_by_cem": [
+        {
+          "extra_delay_s": [
+            0.0,
+            0.05
+          ],
+          "max_gap_failure_m": 1.058103,
+          "max_gap_collision_m": null
+        },
+        {
+          "extra_delay_s": [
+            0.05,
+            0.1
+          ],
+          "max_gap_failure_m": 1.1329,
+          "max_gap_collision_m": null
+        },
+        {
+          "extra_delay_s": [
+            0.1,
+            0.15
+          ],
+          "max_gap_failure_m": 1.234684,
+          "max_gap_collision_m": 1.023359
+        },
+        {
+          "extra_delay_s": [
+            0.15,
+            0.2
+          ],
+          "max_gap_failure_m": 1.308945,
+          "max_gap_collision_m": 1.098087
+        }
+      ]
+    },
+    "extra_delay_0_to_0.8s": {
+      "bounds": {
+        "v_init": [
+          1.4,
+          2.0
+        ],
+        "gap_cut": [
+          1.0,
+          3.4
+        ],
+        "extra_delay_s": [
+          0.0,
+          0.8
+        ]
+      },
+      "cem": {
+        "mean_failures_per_120": 91.76,
+        "mean_collisions_per_120": 74.7,
+        "share_of_runs_with_a_collision": 1.0,
+        "mean_calls_to_1st_failure": 3.08,
+        "mean_calls_to_10th_failure": 26.26
+      },
+      "uniform_monte_carlo": {
+        "mean_failures_per_120": 39.2,
+        "mean_collisions_per_120": 23.88,
+        "share_of_runs_with_a_collision": 1.0,
+        "mean_calls_to_1st_failure": 3.08,
+        "mean_calls_to_10th_failure": 31.36
+      },
+      "uniform_grid_4x6x5": {
+        "failures": 47,
+        "collisions": 30
+      },
+      "failure_yield_cem_over_uniform": 2.340816,
+      "collision_yield_cem_over_uniform": 3.128141,
+      "median_collision_scenario": {
+        "v_init": 1.689505,
+        "gap_cut": 1.397049,
+        "extra_delay_s": 0.635254
+      },
+      "boundary_found_by_cem": [
+        {
+          "extra_delay_s": [
+            0.0,
+            0.2
+          ],
+          "max_gap_failure_m": 1.286626,
+          "max_gap_collision_m": 1.016972
+        },
+        {
+          "extra_delay_s": [
+            0.2,
+            0.4
+          ],
+          "max_gap_failure_m": 1.671517,
+          "max_gap_collision_m": 1.398721
+        },
+        {
+          "extra_delay_s": [
+            0.4,
+            0.6
+          ],
+          "max_gap_failure_m": 2.222961,
+          "max_gap_collision_m": 1.874471
+        },
+        {
+          "extra_delay_s": [
+            0.6,
+            0.8
+          ],
+          "max_gap_failure_m": 3.4,
+          "max_gap_collision_m": 2.588718
+        }
+      ]
+    }
+  }
+}
